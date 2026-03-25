@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Business Development Dashboard 2026</title>
+    <style>
+        :root {
+            --color-bg-base: #0f172a;
+            --color-bg-elevated: #020617;
+            --color-bg-surface: #1e293b;
+            --color-bg-muted: #334155;
+            --color-text-primary: #f1f5f9;
+            --color-text-secondary: #cbd5e1;
+            --color-text-muted: #94a3b8;
+            --color-text-accent: #38bdf8;
+            --color-primary: #38bdf8;
+            --color-success: #10b981;
+            --color-warning: #f59e0b;
+            --color-danger: #ef4444;
+            --color-purple: #a855f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--color-bg-base);
+            color: var(--color-text-primary);
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: var(--color-bg-surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.875rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .metric-subtext {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .charts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: var(--color-bg-surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+            letter-spacing: -0.25px;
+        }
+
+        .filters {
+            background: var(--color-bg-surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        select, input {
+            background: var(--color-bg-muted);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--color-text-primary);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            min-width: 150px;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .table-container {
+            background: var(--color-bg-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--color-bg-muted);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+
+        td {
+            padding: 1rem;
+            border-top: 1px solid rgba(56, 189, 248, 0.1);
+            font-size: 0.9rem;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        td strong {
+            transition: font-size 0.2s ease;
+        }
+
+        td strong:hover {
+            font-size: 1.1rem;
+        }
+
+        .edit-btn {
+            background: var(--color-primary);
+            color: var(--color-text-primary);
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+
+        .edit-btn:hover {
+            background: var(--color-primary);
+            opacity: 0.85;
+        }
+
+        .delete-btn {
+            background: var(--color-danger);
+            color: var(--color-text-primary);
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        .delete-btn:hover {
+            background: var(--color-danger);
+            opacity: 0.85;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-bg-surface);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--color-text-primary);
+        }
+
+        .form-field {
+            margin-bottom: 1rem;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            background: var(--color-bg-muted);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--color-text-primary);
+            padding: 0.65rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: 'Barlow', sans-serif;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .save-btn {
+            flex: 1;
+            background: var(--color-success);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-weight: 500;
+        }
+
+        .save-btn:hover {
+            opacity: 0.85;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            background: var(--color-bg-muted);
+            color: var(--color-text-primary);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+
+        .cancel-btn:hover {
+            background: var(--color-bg-elevated);
+        }
+
+        .add-deal-btn {
+            background: var(--color-success);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-deal-btn:hover {
+            opacity: 0.85;
+        }
+
+        td strong {
+            transition: font-size 0.2s ease;
+        }
+
+        td strong:hover {
+            font-size: 1.1rem;
+        }
+
+        .edit-btn {
+            background: var(--color-primary);
+            color: var(--color-text-primary);
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+
+        .edit-btn:hover {
+            background: var(--color-primary);
+            opacity: 0.85;
+        }
+
+        .delete-btn {
+            background: var(--color-danger);
+            color: var(--color-text-primary);
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+
+        .delete-btn:hover {
+            background: var(--color-danger);
+            opacity: 0.85;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-bg-surface);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--color-text-primary);
+        }
+
+        .form-field {
+            margin-bottom: 1rem;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            background: var(--color-bg-muted);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--color-text-primary);
+            padding: 0.65rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: 'Barlow', sans-serif;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .save-btn {
+            flex: 1;
+            background: var(--color-success);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-weight: 500;
+        }
+
+        .save-btn:hover {
+            opacity: 0.85;
+        }
+
+        .cancel-btn {
+            flex: 1;
+            background: var(--color-bg-muted);
+            color: var(--color-text-primary);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-weight: 500;
+        }
+
+        .cancel-btn:hover {
+            background: var(--color-bg-elevated);
+        }
+
+        .add-deal-btn {
+            background: var(--color-success);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .add-deal-btn:hover {
+            opacity: 0.85;
+        }
+
+        .status-badge {
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            display: inline-block;
+            letter-spacing: 0.25px;
+        }
+
+        .status-identified {
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--color-text-muted);
+        }
+
+        .status-submitted {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--color-primary);
+        }
+
+        .status-negotiation {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--color-warning);
+        }
+
+        .status-won {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--color-success);
+        }
+
+        .status-lost {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--color-danger);
+        }
+
+        .probability-high {
+            color: var(--color-success);
+            font-weight: 600;
+        }
+
+        .probability-medium {
+            color: var(--color-warning);
+            font-weight: 600;
+        }
+
+        .probability-low {
+            color: var(--color-text-muted);
+            font-weight: 600;
+        }
+
+        .vertical-tag {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--color-purple);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-label {
+            min-width: 100px;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 28px;
+            background: var(--color-bg-muted);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary), rgba(56, 189, 248, 0.6));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.5rem;
+        }
+
+        .bar-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+
+        .donut-chart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 250px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Global Business Development Dashboard</h1>
+        <p>2026 Pipeline Overview - Last Updated: March 25, 2026</p>
+    </div>
+
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-label">Total Pipeline Value</div>
+            <div class="metric-value" id="totalValue">$38.6M</div>
+            <div class="metric-subtext">Across all deals</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Total Deals</div>
+            <div class="metric-value" id="totalDeals">86</div>
+            <div class="metric-subtext">Active opportunities</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Proposals Submitted</div>
+            <div class="metric-value" id="proposalCount">22</div>
+            <div class="metric-subtext">$24.5M value</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-label">Win Rate</div>
+            <div class="metric-value" id="winRate">0%</div>
+            <div class="metric-subtext">1 won / 8 lost</div>
+        </div>
+    </div>
+
+    <div class="charts-section">
+        <div class="chart-card">
+            <div class="chart-title">Pipeline by Status</div>
+            <div class="bar-chart" id="statusChart"></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-title">Deals by Probability</div>
+            <div class="donut-chart" id="probabilityChart">
+                <canvas id="probCanvas" width="220" height="220"></canvas>
+            </div>
+            <div class="legend" id="probLegend"></div>
+        </div>
+    </div>
+
+    <div class="charts-section">
+        <div class="chart-card">
+            <div class="chart-title">Top Verticals by Value</div>
+            <div class="bar-chart" id="verticalChart"></div>
+        </div>
+        <div class="chart-card">
+            <div class="chart-title">Top Deal Makers</div>
+            <div class="bar-chart" id="dealMakerChart"></div>
+        </div>
+    </div>
+
+    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <button class="add-deal-btn" onclick="openAddModal()" style="margin-bottom: 0;">+ Add New Deal</button>
+        <button class="add-deal-btn" onclick="exportData()" style="background: var(--color-primary); margin-bottom: 0;">💾 Export Data</button>
+        <button class="add-deal-btn" onclick="document.getElementById('importFile').click()" style="background: var(--color-warning); margin-bottom: 0;">📂 Import Data</button>
+        <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(event)">
+    </div>
+
+    <div class="filters">
+        <div class="filter-group">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="verticalFilter">Vertical</label>
+            <select id="verticalFilter">
+                <option value="">All Verticals</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="probabilityFilter">Probability</label>
+            <select id="probabilityFilter">
+                <option value="">All Probabilities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="dealMakerFilter">Deal Maker</label>
+            <select id="dealMakerFilter">
+                <option value="">All Deal Makers</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="searchFilter">Search</label>
+            <input type="text" id="searchFilter" placeholder="Search projects...">
+        </div>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Client/Project</th>
+                    <th>Vertical</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                    <th>Probability</th>
+                    <th>Partner</th>
+                    <th>Deal Maker</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="dealsTable"></tbody>
+        </table>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Edit Deal</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="dealForm">
+                <div class="form-field">
+                    <label for="editClient">Client/Project Name</label>
+                    <input type="text" id="editClient" required>
+                </div>
+                <div class="form-field">
+                    <label for="editPartner">Partner/Subsidiary</label>
+                    <input type="text" id="editPartner">
+                </div>
+                <div class="form-field">
+                    <label for="editVertical">Vertical</label>
+                    <select id="editVertical" required>
+                        <option value="Security">Security</option>
+                        <option value="Argentavis">Argentavis</option>
+                        <option value="Telco">Telco</option>
+                        <option value="Powerline">Powerline</option>
+                        <option value="O&G">O&G</option>
+                        <option value="Others">Others</option>
+                        <option value="BHAG">BHAG</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="editValue">Project Value ($)</label>
+                    <input type="number" id="editValue" required min="0" step="1000">
+                </div>
+                <div class="form-field">
+                    <label for="editStatus">Status</label>
+                    <select id="editStatus" required>
+                        <option value="Identified">Identified</option>
+                        <option value="Proposal Submitted">Proposal Submitted</option>
+                        <option value="Commercial Negotiation">Commercial Negotiation</option>
+                        <option value="Closed Won">Closed Won</option>
+                        <option value="Closed lost">Closed lost</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="editProbability">Winning Probability</label>
+                    <select id="editProbability" required>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="editDealMaker">Deal Maker</label>
+                    <input type="text" id="editDealMaker" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let deals = [
+            { partner: '', vertical: 'Security', probability: 'Low', client: 'Border Security DRC-Angola', value: 15700000, status: 'Proposal Submitted', dealMaker: 'Aidiel' },
+            { partner: 'UNFPA', vertical: 'Argentavis', probability: 'Medium', client: 'PNG Drone Delivery', value: 4200000, status: 'Proposal Submitted', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Telco', probability: 'Low', client: 'Totem Towers', value: 4050000, status: 'Closed lost', dealMaker: 'Alif' },
+            { partner: 'Turkmenistan', vertical: 'Powerline', probability: 'Medium', client: 'SUMITOMO', value: 2000000, status: 'Commercial Negotiation', dealMaker: 'Aidiel' },
+            { partner: '', vertical: 'Others', probability: 'High', client: 'MFL - Thailand', value: 1800000, status: 'Proposal Submitted', dealMaker: 'Sarah' },
+            { partner: 'A.chipala', vertical: 'Powerline', probability: 'Medium', client: 'RNT-Powerline', value: 1200000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: 'DPP Portugal', vertical: 'Powerline', probability: 'High', client: 'REN - Powerline', value: 900000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Powerline', probability: 'Low', client: 'Transco', value: 810000, status: 'Identified', dealMaker: 'Sarah' },
+            { partner: 'FEDS', vertical: 'Telco', probability: 'Medium', client: 'Du Telco', value: 750000, status: 'Identified', dealMaker: 'Sarah' },
+            { partner: '', vertical: 'Powerline', probability: 'High', client: 'Ketraco', value: 450000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: 'MTI', vertical: 'Telco', probability: 'High', client: 'SafariCOM', value: 420000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: 'Innovar', vertical: 'O&G', probability: 'Medium', client: 'Aramco', value: 400000, status: 'Proposal Submitted', dealMaker: 'Nazreen' },
+            { partner: '', vertical: 'Security', probability: 'High', client: 'Jizan City - Security', value: 400000, status: 'Closed lost', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Others', probability: 'High', client: 'Jizan City - Construction', value: 400000, status: 'Proposal Submitted', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Others', probability: 'Medium', client: 'DK- 153KM 3C city', value: 380952, status: 'Proposal Submitted', dealMaker: 'Aidiel' },
+            { partner: '', vertical: 'Argentavis', probability: 'Medium', client: 'CelcomDigi', value: 357143, status: 'Proposal Submitted', dealMaker: 'Alif' },
+            { partner: 'Australia', vertical: 'Telco', probability: 'High', client: 'Ampltel renewal contract tender', value: 350000, status: 'Proposal Submitted', dealMaker: 'Nazreen' },
+            { partner: 'A-techSYN', vertical: 'Powerline', probability: 'Medium', client: 'SSE', value: 300000, status: 'Proposal Submitted', dealMaker: 'Aidiel' },
+            { partner: '', vertical: 'Powerline', probability: 'Medium', client: 'EGAT', value: 275000, status: 'Identified', dealMaker: 'Nadiah' },
+            { partner: '', vertical: 'Others', probability: 'Low', client: 'Albertis Highway', value: 250000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: 'Brazil', vertical: 'Powerline', probability: 'Medium', client: 'TAESA', value: 250000, status: 'Identified', dealMaker: 'Nazreen' },
+            { partner: '', vertical: 'O&G', probability: 'High', client: 'TBG', value: 250000, status: 'Commercial Negotiation', dealMaker: 'Nazreen' },
+            { partner: '', vertical: 'Powerline', probability: 'Medium', client: 'Axia Energia substation', value: 250000, status: 'Identified', dealMaker: 'Nazreen' },
+            { partner: '', vertical: 'Argentavis', probability: 'Low', client: 'MCMC', value: 200000, status: 'Proposal Submitted', dealMaker: 'Aidiel' },
+            { partner: 'Brazil', vertical: 'Argentavis', probability: 'Medium', client: 'Inchcape', value: 200000, status: 'Closed lost', dealMaker: 'Alif' },
+            { partner: 'AI-View', vertical: 'Argentavis', probability: 'Low', client: 'GAC Italy', value: 200000, status: 'Closed lost', dealMaker: 'Alif' },
+            { partner: 'MAKWA', vertical: 'Others', probability: 'Medium', client: 'Construction monitoring', value: 200000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Argentavis', probability: 'Low', client: 'Maldives Drone Delivery', value: 200000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Argentavis', probability: 'Low', client: 'Turkmen MOH', value: 200000, status: 'Commercial Negotiation', dealMaker: 'Aidiel' },
+            { partner: '', vertical: 'Powerline', probability: 'Low', client: 'SEB', value: 180000, status: 'Proposal Submitted', dealMaker: 'Alif' },
+            { partner: 'Chile', vertical: 'Powerline', probability: 'High', client: 'CELEC EP', value: 150000, status: 'Identified', dealMaker: 'Aidiel' },
+            { partner: '', vertical: 'O&G', probability: 'High', client: 'TAPI', value: 120000, status: 'Commercial Negotiation', dealMaker: 'Nazreen' },
+            { partner: '', vertical: 'Security', probability: 'Medium', client: 'SDEC - Excellence center', value: 100000, status: 'Proposal Submitted', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Security', probability: 'Medium', client: 'SDEC - Innovation team', value: 100000, status: 'Identified', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Others', probability: 'Medium', client: 'GULF - Solar', value: 48000, status: 'Proposal Submitted', dealMaker: 'Nadiah' },
+            { partner: 'Thailand', vertical: 'Telco', probability: 'High', client: 'Thaicom', value: 37000, status: 'Proposal Submitted', dealMaker: 'Nadiah' },
+            { partner: 'Malaysia', vertical: 'Argentavis', probability: 'Medium', client: 'GAC', value: 35000, status: 'Proposal Submitted', dealMaker: 'Alif' },
+            { partner: '', vertical: 'Powerline', probability: 'Medium', client: 'PEA', value: 25743, status: 'Identified', dealMaker: 'Nadiah' },
+            { partner: '', vertical: 'Others', probability: 'High', client: 'PRASARANA - Rapid Rail', value: 4750, status: 'Closed Won', dealMaker: 'Nadiah' }
+        ];
+
+        function formatCurrency(value) {
+            if (value >= 1000000) {
+                return '$' + (value / 1000000).toFixed(1) + 'M';
+            } else if (value >= 1000) {
+                return '$' + (value / 1000).toFixed(0) + 'K';
+            }
+            return '$' + value.toLocaleString();
+        }
+
+        function getStatusClass(status) {
+            const statusMap = {
+                'Identified': 'status-identified',
+                'Proposal Submitted': 'status-submitted',
+                'Commercial Negotiation': 'status-negotiation',
+                'Closed Won': 'status-won',
+                'Closed lost': 'status-lost'
+            };
+            return statusMap[status] || 'status-identified';
+        }
+
+        function getProbabilityClass(prob) {
+            return 'probability-' + prob.toLowerCase();
+        }
+
+        let filteredDeals = [...deals];
+        let editingIndex = null;
+
+        function updateMetrics() {
+            const totalValue = filteredDeals.reduce((sum, deal) => sum + deal.value, 0);
+            const totalDeals = filteredDeals.length;
+            const proposalCount = filteredDeals.filter(d => d.status === 'Proposal Submitted').length;
+            const wonDeals = filteredDeals.filter(d => d.status === 'Closed Won').length;
+            const lostDeals = filteredDeals.filter(d => d.status === 'Closed lost').length;
+            const winRate = (wonDeals + lostDeals) > 0 ? ((wonDeals / (wonDeals + lostDeals)) * 100).toFixed(0) : 0;
+
+            document.getElementById('totalValue').textContent = formatCurrency(totalValue);
+            document.getElementById('totalDeals').textContent = totalDeals;
+            document.getElementById('proposalCount').textContent = proposalCount;
+            document.getElementById('winRate').textContent = winRate + '%';
+        }
+
+        function renderStatusChart() {
+            const statusCounts = {};
+            filteredDeals.forEach(deal => {
+                statusCounts[deal.status] = (statusCounts[deal.status] || 0) + 1;
+            });
+
+            const maxCount = Math.max(...Object.values(statusCounts));
+            const chartHtml = Object.entries(statusCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([status, count]) => {
+                    const percentage = (count / maxCount) * 100;
+                    return `
+                        <div class="bar-item">
+                            <div class="bar-label">${status}</div>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: ${percentage}%">
+                                    <span class="bar-value">${count}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            
+            document.getElementById('statusChart').innerHTML = chartHtml;
+        }
+
+        function renderProbabilityChart() {
+            const probCounts = { High: 0, Medium: 0, Low: 0 };
+            filteredDeals.forEach(deal => {
+                probCounts[deal.probability]++;
+            });
+
+            const total = Object.values(probCounts).reduce((a, b) => a + b, 0);
+            const colors = {
+                High: '#10b981',
+                Medium: '#f59e0b',
+                Low: '#94a3b8'
+            };
+
+            const canvas = document.getElementById('probCanvas');
+            const ctx = canvas.getContext('2d');
+            const centerX = 110;
+            const centerY = 110;
+            const radius = 90;
+
+            ctx.clearRect(0, 0, 220, 220);
+
+            let currentAngle = -Math.PI / 2;
+            Object.entries(probCounts).forEach(([prob, count]) => {
+                const sliceAngle = (count / total) * 2 * Math.PI;
+                
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.lineTo(centerX, centerY);
+                ctx.fillStyle = colors[prob];
+                ctx.fill();
+                
+                currentAngle += sliceAngle;
+            });
+
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, 50, 0, 2 * Math.PI);
+            ctx.fillStyle = '#1e293b';
+            ctx.fill();
+
+            const legendHtml = Object.entries(probCounts).map(([prob, count]) => `
+                <div class="legend-item">
+                    <div class="legend-color" style="background: ${colors[prob]}"></div>
+                    <span>${prob}: ${count} (${((count / total) * 100).toFixed(0)}%)</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('probLegend').innerHTML = legendHtml;
+        }
+
+        function renderVerticalChart() {
+            const verticalValues = {};
+            filteredDeals.forEach(deal => {
+                verticalValues[deal.vertical] = (verticalValues[deal.vertical] || 0) + deal.value;
+            });
+
+            const maxValue = Math.max(...Object.values(verticalValues));
+            const chartHtml = Object.entries(verticalValues)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5)
+                .map(([vertical, value]) => {
+                    const percentage = (value / maxValue) * 100;
+                    return `
+                        <div class="bar-item">
+                            <div class="bar-label">${vertical}</div>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: ${percentage}%">
+                                    <span class="bar-value">${formatCurrency(value)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            
+            document.getElementById('verticalChart').innerHTML = chartHtml;
+        }
+
+        function renderDealMakerChart() {
+            const dealMakerCounts = {};
+            filteredDeals.forEach(deal => {
+                dealMakerCounts[deal.dealMaker] = (dealMakerCounts[deal.dealMaker] || 0) + 1;
+            });
+
+            const maxCount = Math.max(...Object.values(dealMakerCounts));
+            const chartHtml = Object.entries(dealMakerCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5)
+                .map(([dealMaker, count]) => {
+                    const percentage = (count / maxCount) * 100;
+                    return `
+                        <div class="bar-item">
+                            <div class="bar-label">${dealMaker}</div>
+                            <div class="bar-container">
+                                <div class="bar-fill" style="width: ${percentage}%">
+                                    <span class="bar-value">${count}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            
+            document.getElementById('dealMakerChart').innerHTML = chartHtml;
+        }
+
+        function renderTable() {
+            const tableHtml = filteredDeals.map((deal, index) => {
+                const originalIndex = deals.findIndex(d => 
+                    d.client === deal.client && 
+                    d.value === deal.value && 
+                    d.dealMaker === deal.dealMaker
+                );
+                return `
+                <tr>
+                    <td><strong>${deal.client}</strong></td>
+                    <td><span class="vertical-tag">${deal.vertical}</span></td>
+                    <td><strong>${formatCurrency(deal.value)}</strong></td>
+                    <td><span class="status-badge ${getStatusClass(deal.status)}">${deal.status}</span></td>
+                    <td><span class="${getProbabilityClass(deal.probability)}">${deal.probability}</span></td>
+                    <td><strong>${deal.partner || '-'}</strong></td>
+                    <td><strong>${deal.dealMaker}</strong></td>
+                    <td>
+                        <button class="edit-btn" onclick="editDeal(${originalIndex})">Edit</button>
+                        <button class="delete-btn" onclick="deleteDeal(${originalIndex})">Delete</button>
+                    </td>
+                </tr>
+            `}).join('');
+            
+            document.getElementById('dealsTable').innerHTML = tableHtml;
+        }
+
+        function openAddModal() {
+            editingIndex = null;
+            document.getElementById('modalTitle').textContent = 'Add New Deal';
+            document.getElementById('dealForm').reset();
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function editDeal(index) {
+            editingIndex = index;
+            const deal = deals[index];
+            document.getElementById('modalTitle').textContent = 'Edit Deal';
+            document.getElementById('editClient').value = deal.client;
+            document.getElementById('editPartner').value = deal.partner;
+            document.getElementById('editVertical').value = deal.vertical;
+            document.getElementById('editValue').value = deal.value;
+            document.getElementById('editStatus').value = deal.status;
+            document.getElementById('editProbability').value = deal.probability;
+            document.getElementById('editDealMaker').value = deal.dealMaker;
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('crmDeals', JSON.stringify(deals));
+            localStorage.setItem('crmLastUpdated', new Date().toISOString());
+        }
+
+        function loadFromLocalStorage() {
+            const savedDeals = localStorage.getItem('crmDeals');
+            if (savedDeals) {
+                deals = JSON.parse(savedDeals);
+                filteredDeals = [...deals];
+            }
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(deals, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `crm-deals-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedDeals = JSON.parse(e.target.result);
+                    if (Array.isArray(importedDeals)) {
+                        deals = importedDeals;
+                        saveToLocalStorage();
+                        populateFilters();
+                        applyFilters();
+                        alert('Data imported successfully!');
+                    } else {
+                        alert('Invalid file format. Please upload a valid JSON file.');
+                    }
+                } catch (error) {
+                    alert('Error reading file: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function deleteDeal(index) {
+            if (confirm('Are you sure you want to delete this deal?')) {
+                deals.splice(index, 1);
+                saveToLocalStorage();
+                applyFilters();
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+            document.getElementById('dealForm').reset();
+            editingIndex = null;
+        }
+
+        document.getElementById('dealForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const dealData = {
+                client: document.getElementById('editClient').value,
+                partner: document.getElementById('editPartner').value,
+                vertical: document.getElementById('editVertical').value,
+                value: parseFloat(document.getElementById('editValue').value),
+                status: document.getElementById('editStatus').value,
+                probability: document.getElementById('editProbability').value,
+                dealMaker: document.getElementById('editDealMaker').value
+            };
+
+            if (editingIndex !== null) {
+                deals[editingIndex] = dealData;
+            } else {
+                deals.push(dealData);
+            }
+
+            saveToLocalStorage();
+            closeModal();
+            populateFilters();
+            applyFilters();
+        });
+
+        document.getElementById('editModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function populateFilters() {
+            const statuses = [...new Set(deals.map(d => d.status))];
+            const verticals = [...new Set(deals.map(d => d.vertical))].sort();
+            const dealMakers = [...new Set(deals.map(d => d.dealMaker))].sort();
+
+            document.getElementById('statusFilter').innerHTML = '<option value="">All Statuses</option>' +
+                statuses.map(s => `<option value="${s}">${s}</option>`).join('');
+            
+            document.getElementById('verticalFilter').innerHTML = '<option value="">All Verticals</option>' +
+                verticals.map(v => `<option value="${v}">${v}</option>`).join('');
+            
+            document.getElementById('dealMakerFilter').innerHTML = '<option value="">All Deal Makers</option>' +
+                dealMakers.map(d => `<option value="${d}">${d}</option>`).join('');
+        }
+
+        function applyFilters() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const verticalFilter = document.getElementById('verticalFilter').value;
+            const probabilityFilter = document.getElementById('probabilityFilter').value;
+            const dealMakerFilter = document.getElementById('dealMakerFilter').value;
+            const searchFilter = document.getElementById('searchFilter').value.toLowerCase();
+
+            filteredDeals = deals.filter(deal => {
+                return (!statusFilter || deal.status === statusFilter) &&
+                       (!verticalFilter || deal.vertical === verticalFilter) &&
+                       (!probabilityFilter || deal.probability === probabilityFilter) &&
+                       (!dealMakerFilter || deal.dealMaker === dealMakerFilter) &&
+                       (!searchFilter || deal.client.toLowerCase().includes(searchFilter) || 
+                        (deal.partner && deal.partner.toLowerCase().includes(searchFilter)));
+            });
+
+            updateMetrics();
+            renderStatusChart();
+            renderProbabilityChart();
+            renderVerticalChart();
+            renderDealMakerChart();
+            renderTable();
+        }
+
+        document.getElementById('statusFilter').addEventListener('change', applyFilters);
+        document.getElementById('verticalFilter').addEventListener('change', applyFilters);
+        document.getElementById('probabilityFilter').addEventListener('change', applyFilters);
+        document.getElementById('dealMakerFilter').addEventListener('change', applyFilters);
+        document.getElementById('searchFilter').addEventListener('input', applyFilters);
+
+        loadFromLocalStorage();
+        populateFilters();
+        updateMetrics();
+        renderStatusChart();
+        renderProbabilityChart();
+        renderVerticalChart();
+        renderDealMakerChart();
+        renderTable();
+    </script>
+</body>
+</html>
